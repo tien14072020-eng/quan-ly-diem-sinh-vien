@@ -49,10 +49,11 @@ col1, col2, col3 = st.columns(3)
 with col1:
   st.metric("Điểm trung bình lớp", round(df["Tổng kết"].mean(), 2))
 with col2:
-  cao_nhat = df.loc[df["Tổng kết"].idxmin()]
-  st.metric("Điểm thấp nhất", thap_nhat["Họ và tên"])
-st.write("**Sinh viên có điểm cao nhất:**", cao_nhat["Nguyễn Thị Mỹ Tiên"])
-st.write("**Sinh viên có điểm thấp nhất:**", thap_nhat["Trần Quỳnh Thơ"])
+  cao_nhat = df.loc[df["Tổng kết"].idxmax()]
+  thap_nhat = df.loc[df["Tổng kết"].idxmin()]
+  st.metric("Điểm thấp nhất", thap_nhat["Tổng kết"])
+st.write("**Sinh viên có điểm cao nhất:**", cao_nhat["Họ và tên"])
+st.write("**Sinh viên có điểm thấp nhất:**", thap_nhat["Họ và tên"])
 st.write("**Số sinh viên đạt:**", (df["Tổng kết"] >=5).sum())
 st.subheader("Tra cứu điểm sinh viên")
 ten_sv = st.selectbox(
@@ -61,7 +62,7 @@ ten_sv = st.selectbox(
 )
 sv = df[df["Họ và tên"] == ten_sv].iloc[0]
 st,write("### Thông tin sinh viên:", ten_sv)
-c1, c2, c3 = st.comlumn(3)
+c1, c2, c3 = st.columns(3)
 c1.metric("Chuyên cần", sv["Chuyên cần"])
 c2.metric("Giữa kỳ", sv["Giữa kỳ"])
 c3.metric("Cuối kỳ", sv["Cuối kỳ"])
