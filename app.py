@@ -61,7 +61,7 @@ ten_sv = st.selectbox(
   df["Họ và tên"]
 )
 sv = df[df["Họ và tên"] == ten_sv].iloc[0]
-st,write("### Thông tin sinh viên:", ten_sv)
+st.write("### Thông tin sinh viên:", ten_sv)
 c1, c2, c3 = st.columns(3)
 c1.metric("Chuyên cần", sv["Chuyên cần"])
 c2.metric("Giữa kỳ", sv["Giữa kỳ"])
