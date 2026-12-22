@@ -51,6 +51,7 @@ with col1:
 with col2:
   cao_nhat = df.loc[df["Tổng kết"].idxmax()]
   thap_nhat = df.loc[df["Tổng kết"].idxmin()]
+  st.metric("Điểm cao nhất", cao_nhat["Tổng kết"])
   st.metric("Điểm thấp nhất", thap_nhat["Tổng kết"])
 st.write("**Sinh viên có điểm cao nhất:**", cao_nhat["Họ và tên"])
 st.write("**Sinh viên có điểm thấp nhất:**", thap_nhat["Họ và tên"])
