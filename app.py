@@ -51,8 +51,8 @@ with col1:
 with col2:
   cao_nhat = df.loc[df["Tổng kết"].idxmin()]
   st.metric("Điểm thấp nhất", thap_nhat["Họ và tên"])
-st.write("**Sinh viên có điểm cao nhất:**", cao_nhat["Họ và tên"])
-st.write("**Sinh viên có điểm thấp nhất:**", thap_nhat["Họ và tên"])
+st.write("**Sinh viên có điểm cao nhất:**", cao_nhat["Nguyễn Thị Mỹ Tiên"])
+st.write("**Sinh viên có điểm thấp nhất:**", thap_nhat["Trần Quỳnh Thơ"])
 st.write("**Số sinh viên đạt:**", (df["Tổng kết"] >=5).sum())
 st.subheader("Tra cứu điểm sinh viên")
 ten_sv = st.selectbox(
